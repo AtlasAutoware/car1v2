@@ -1,10 +1,9 @@
 # Atlas car 1 v2
 
 Car 1 v2 is the rebuild of car 1, Atlas Autoware's 1/10-scale self-driving race car: a Traxxas Slash 4x4 with a
-Holmes Hobbies Puller Pro 540 motor on a carbon-fibre-printed deck, carrying car 1's RPLidar C1 and OAK-D Pro. There
-is one car. This repository was named `carv2` until 11 November 2026, and its older files call the car "car v2" or
-"car 2". The SICK TiM561 lidar and the LUCID Triton camera that the first design was drawn around are kept for a
-later upgrade. Start at `docs/CAR1V2.md`.
+Holmes Hobbies Puller Pro 540 motor on a carbon-fibre-printed deck, carrying the donated SICK TiM561 lidar and LUCID
+Triton camera. There is one car. This repository was named `carv2` until 11 November 2026, and its older files call
+the car "car v2" or "car 2". Start at `docs/CAR1V2.md`.
 
 Rev B (October 2026) is the electronics design car 1 v2 starts from. Its electronics are:
 
@@ -21,13 +20,28 @@ Rev B (October 2026) is the electronics design car 1 v2 starts from. Its electro
 on it and an 8-layer Jetson carrier) was finished in September, quoted by PCBWay at $1,927.81 for one assembled set,
 and is kept in the repo as history.
 
-![car 1 v2, stage 1, rendered on a stand-in Slash 4x4](share/car1v2_car_front_left.png)
+![car 1 v2, rendered on a stand-in Slash 4x4](share/car1v2_car_front_left.png)
 
-The picture is car 1 v2 as designed on 9 November 2026 (`share/car1v2_scene.py`, `share/render_car.py`). Bought
+The picture is car 1 v2 with the SICK and LUCID sensors, 23 December 2026 (`share/car1v2_scene.py`, `share/render_car.py`). Bought
 parts are stand-ins, and the battery, the BMS, the fuse and the cables are not drawn. The rev A renders are
 `share/car_*.png`.
 
 ## Status
+
+**23 December 2026: the car carries the SICK TiM561 and the LUCID Triton from the start, and the motor in the model is
+turned the right way round.**
+
+- Sensors: this replaces the 9 November choice of car 1's RPLidar C1 and OAK-D Pro. Use `lidar_plinth` and
+  `camera_cradle` from `mech/kit.py`, not `c1_plinth` and `oakd_cradle`. The extra parts are in
+  `bom/car1v2/cart_sensor_upgrade.csv` and are not in the $967.72. What it means for the software is in
+  `docs/CAR1V2.md`. The build guide, checklist, budget, `CAR1V2_WIRING.md` and the named
+  3D assembly still have the C1 and the OAK-D.
+- Motor: `mech/kit.py` had the Puller Pro lying across the car. On a Slash 4x4 it lies along the car, at the back of the
+  right-hand bay. With it turned, the kit still has no interference and no printed part changes. Its leads do:
+  see the motor rows in `docs/WIRING.md`. Its position is scaled off photos, so measure it (`docs/MEASURE_FIRST.md`
+  item 8).
+- Renders: `share/car1v2_*.png` are redone on a new chassis stand-in, `share/slash4x4.py`. `share/render_web.py` makes
+  the picture on atlasautoware.org/car-v2.
 
 **11 November 2026: the repository is renamed from `carv2` to `car1v2`.** GitHub redirects the old address. Whole-car
 renders of car 1 v2 are in `share/car1v2_*.png`, and KiCad 3D renders of the power board are in

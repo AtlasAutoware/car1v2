@@ -31,17 +31,19 @@ To make them again:
 
 `make_renders.py` is the older VTK version, with no chassis, canopy or cables. It writes the same car file names.
 
-## Car 1 v2 (11 November 2026)
+## Car 1 v2 (redone 23 December 2026)
 
 | file | what it shows |
 | --- | --- |
-| `car1v2_car_front_left.png`, `car1v2_car_rear_right.png`, `car1v2_car_side.png`, `car1v2_car_top.png` | Car 1 v2, stage 1, on the stand-in Slash 4x4: the printed kit, the power board under the dev-kit tray, the Jetson dev kit, the canopy, the FSESC, the RPLidar C1 and the OAK-D Pro on their new mounts. 1800 x 1200, 96 samples. |
+| `car1v2_car_front_left.png`, `car1v2_car_rear_right.png`, `car1v2_car_side.png`, `car1v2_car_top.png` | Car 1 v2, stage 1, on the stand-in Slash 4x4: the printed kit, the power board under the dev-kit tray, the Jetson dev kit, the canopy, the FSESC, the SICK TiM561 and the LUCID Triton on their mounts, and the Puller Pro lying along the tub. 1800 x 1200, 48 samples. |
 | `car1v2_car_exploded.png` | The same with the power board lifted 45 mm, the Jetson on its tray 120 mm and the canopy 195 mm. |
+| `car1v2_web.png` | The picture on atlasautoware.org/car-v2, transparent background. `render_web.py`. |
+| `car1v2_chassis.png` | The same view with everything above the chassis left out, to show the motor. |
 | `../boards/power/out/render/power_iso.png`, `power_top.png` | The power board with its parts, rendered by KiCad 10 on a transparent background. |
 
 Not drawn, because nobody has measured where they go: the LiPo pack, the JK BMS, the fuse, the XT90-S, the UBEC and
-every cable. The lidar, the camera, the Jetson dev kit, the FSESC and the fan are simple shapes sized from their
-envelopes in `mech/`, not models of the real parts. In the whole-car pictures the power board is bare apart from
+every cable except the motor's leads. The chassis, wheels and motor (`slash4x4.py`), the lidar, the camera, the Jetson
+dev kit, the FSESC and the fan are stand-ins sized from the makers' figures or from `mech/`, not models of the real parts. In the whole-car pictures the power board is bare apart from
 the FET heatsink bar: the GLB that kicad-cli exported on the team laptop has the board, copper and silkscreen but
 no component models.
 
@@ -51,5 +53,7 @@ To make them again:
    `kicad-cli pcb render --quality high --background transparent --perspective --rotate '-50,0,-35' --zoom 0.85 -w 2700 -h 1800 -o out/render/power_iso.png atlas_power.kicad_pcb`
    (and `--side top` for `power_top.png`).
 2. `python3 share/car1v2_scene.py` writes the scene (`share/scene_car1v2/`, not in git). It needs CadQuery.
-3. `python3 share/render_car.py -- --scene scene_car1v2 --prefix car1v2_ --size 1800x1200 --samples 96 car_front_left`
+3. `python3 share/render_car.py -- --scene scene_car1v2 --prefix car1v2_ --size 1800x1200 --samples 48 car_front_left`
    and the same for `car_rear_right car_side car_top car_exploded`. About 5 minutes a view on two CPU cores.
+4. `python3 share/render_web.py` for the website's picture (about 8 minutes), with
+   `--without deck,power,jetson,canopy,sensors --out share/car1v2_chassis.png` for the bare chassis.

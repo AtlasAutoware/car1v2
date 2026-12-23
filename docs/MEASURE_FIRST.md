@@ -18,7 +18,7 @@ towers with the posts through the slots, the deck will too.
 | 5 | battery bay: length, width, inner edge y, floor depth below the side-wall top | `BATT_BAY`, `TUB_DEPTH` | x -75..65, y 15..62, 24 deep | the pack box body is 124 x 44 x 72.4 mm (flange on top) and must fit, with 2.8 mm under it |
 | 6 | stock battery hold-down posts: where they are and whether they come out | - | not modelled | they may have to be removed for the pack box |
 | 7 | steering servo top (inverted case) and bellcrank sweep under the front of the deck | `SERVO`, `LINKAGE` | top at rim +25 / +12 | front rib and servo cable slot |
-| 8 | transmission and motor tops under the rear of the deck | `GEARBOX`, `MOTOR_*` | rim +22 / +23 | rear ribs and the phase-wire slot |
+| 8 | transmission and motor tops under the rear of the deck | `GEARBOX`, `MOTOR_*` | rim +22 / +16 (motor along the car, rear face at x -104, axis at y -30: scaled off photos) | rear ribs and the phase-wire slot |
 | 9 | front tyre at full lock and full bump against the deck's front corners | `TYRE_*`, `BUMP`, `LOCK_DEG` | clears in the model | the nose taper starts at x 120 for this reason |
 | 10 | Triton bottom face: spacing of the four corner M3 holes | `CAM_HOLE_PITCH` | 20 x 20, ESTIMATE | the cradle has +-1.5 mm slots; confirm on the camera (LUCID's manual says 4 corner M3 on the bottom but gives no spacing) |
 | 11 | Puller Pro sensor plug: pitch and pin order | drive board J_HALL | JST-ZH 6-pin assumed | decides the board connector |

@@ -35,10 +35,10 @@ layout.
 | PD trigger to board | PD trigger (right pod) | power board PD-trigger pads | 20 AWG pair, PD trigger VOUT / GND (CHG_GND) to the board pads | 50 | new | cut to 80 |
 | CC/CV input pair | CC/CV module, input end (right pod) | power board CC/CV pads | 20 AWG pair, CC/CV IN+ / IN- (CHG_GND) to the board pads | 36 | new | cut to 60 |
 | CC/CV output pair | CC/CV module, output end (right pod) | power board CC/CV pads | 20 AWG pair, CC/CV OUT+ / OUT- (GND) to the board pads | 60 | new | cut to 90 |
-| Motor phase A | FSESC phase A (motor end) | motor phase A | FSESC 12 AWG phase A lead, 4 mm bullet at the motor | 86 | 86 | cut to 120 |
-| Motor phase B | FSESC phase B (motor end) | motor phase B | FSESC 12 AWG phase B lead, 4 mm bullet at the motor | 109 | 109 | cut to 140 |
-| Motor phase C | FSESC phase C (motor end) | motor phase C | FSESC 12 AWG phase C lead, 4 mm bullet at the motor | 120 | 120 | cut to 160 |
-| Motor hall sensor | FSESC hall port (motor end) | motor sensor port | motor's own 6-pin sensor lead into the FSESC's hall port | 132 | 132 | needs at least 170 |
+| Motor phase A | FSESC phase A (motor end) | motor phase A | FSESC 12 AWG phase A lead, 4 mm bullet at the motor | 125 | 86 | cut to 160 |
+| Motor phase B | FSESC phase B (motor end) | motor phase B | FSESC 12 AWG phase B lead, 4 mm bullet at the motor | 125 | 109 | cut to 160 |
+| Motor phase C | FSESC phase C (motor end) | motor phase C | FSESC 12 AWG phase C lead, 4 mm bullet at the motor | 138 | 120 | cut to 180 |
+| Motor hall sensor | FSESC hall port (motor end) | motor sensor port | motor's own 6-pin sensor lead into the FSESC's hall port | 193 | 132 | needs at least 240 |
 | ESC battery + | FSESC battery end | power board ESC+ pad (rear edge) | FSESC 12 AWG battery + lead, soldered to the board pad | 19 | 62 | cut to 50 |
 | ESC battery - | FSESC battery end | power board ESC- pad (rear edge) | FSESC 12 AWG battery - lead, soldered to the board pad | 24 | 85 | cut to 50 |
 | Steering servo | steering servo | power board servo header J406 (front edge) | servo's own 3-wire lead | 93 | 86 | needs at least 130 |
@@ -86,8 +86,9 @@ layout.
 - **Laptop.** The laptop's own USB-C cable plugs straight into the hub module's USB-C through both pod walls (car x
   56.5); there is no panel socket and no pigtail any more.
 - **ESC.** The three phase leads leave the FSESC's motor end, go outboard and drop through the deck opening at
-  x -112 to -101 in staggered columns, then run under the deck to the motor's end bell; the hall lead goes over them
-  and down the same opening. The two battery leads come out of the FSESC's front end and go straight onto the ESC+ /
+  x -112 to -101 in staggered columns, then run forward over the motor, side by side, to its solder tabs near the
+  end that faces the nose (the motor lies along the car, corrected 23 December 2026); the leads touch where they fan
+  out. The hall lead goes down the same opening and round to the sensor socket at that end. The two battery leads come out of the FSESC's front end and go straight onto the ESC+ /
   ESC- pads 5 mm inside the board's rear edge (19 and 24 mm: cut the FSESC's leads to about 50 mm and solder them
   from above). The COMM lead goes to J903 on the rear edge. The FSESC's micro-USB lead runs over the rear strip and in
   under the tray to the USB jack lead on J602 in the board's middle.

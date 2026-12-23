@@ -5,6 +5,10 @@ The older notes call it "car v2" or "car 2", and the repository was named `carv2
 and everything bought or donated for "car 2" is one pile of parts, and this page says which of them the car
 uses, what still has to be bought, and what was left out to fit the money.
 
+**Changed on 23 December 2026: the car carries the donated SICK TiM561 and LUCID Triton from the start.** The lidar and
+camera rows below, and the text that keeps those two for later, record the 9 November plan. "What a sensor change would
+cost in software" is now work this car needs, and its parts (`bom/car1v2/cart_sensor_upgrade.csv`) come on top of stage 1.
+
 Status on 2026-11-09: designed and priced. Nothing ordered, nothing built, nothing merged. The work is on the
 `rev-b-tht` branch (pull request #1).
 

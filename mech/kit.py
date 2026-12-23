@@ -38,7 +38,11 @@ P = dict(
     FRONT_POST=(180.36, 38.62), REAR_POST=(-127.68, 41.12),
     WHEELBASE=324.0, TRACK=296.0, TYRE_D=110.0, TYRE_W=42.0, TYRE_TOP_ABOVE_RIM=14.0, BUMP=30.0, LOCK_DEG=30.0,
     BATT_BAY=(-75.0, 65.0, 15.0, 62.0),
-    GEARBOX=(-160.0, -110.0, -25.0, 25.0, 22.0), MOTOR_X=-125.0, MOTOR_D=36.0, MOTOR_Y=(-85.0, -25.0), MOTOR_AXIS_ABOVE_RIM=5.0,
+    GEARBOX=(-160.0, -110.0, -25.0, 25.0, 22.0), 
+    # Puller Pro 540: 36 x 53 mm can (holmeshobbies.com). It lies ALONG the car at the back of the right-hand bay, mounting
+    # face to the gearbox (MOTOR_X = rear face, front end). Until 23 Dec 2026 this keep-out wrongly lay across the car.
+    # Position scaled off photos of a Slash 4x4, ESTIMATE (MEASURE_FIRST item 8)
+    MOTOR_X=(-104.0, -51.0), MOTOR_D=36.0, MOTOR_Y=-30.0, MOTOR_AXIS_ABOVE_RIM=-2.0,
     SHAFT=(-110.0, 128.0, -8.0, 8.0, -8.0), SERVO=(128.0, 150.0, -53.0, 3.0, 25.0), LINKAGE=(140.0, 185.0, -40.0, 40.0, 12.0),
     SHOCK_Y=42.0, SHOCK_CAP_D=20.0,
     # deck
@@ -258,8 +262,8 @@ def chassis():
     S = {}
     S['tub'] = box(-150, 150, -50, 50, Z_FLOOR, Z_RIM).cut(box(-147, 147, -47, 47, Z_FLOOR + 3, Z_RIM + 1))
     g = P['GEARBOX']; S['gearbox'] = box(g[0], g[1], g[2], g[3], Z_FLOOR, Z_RIM + g[4])
-    y0, y1 = P['MOTOR_Y']
-    S['motor'] = cyl((P['MOTOR_X'], y0, Z_RIM + P['MOTOR_AXIS_ABOVE_RIM']), P['MOTOR_D'], y1 - y0, (0, 1, 0))
+    x0, x1 = P['MOTOR_X']
+    S['motor'] = cyl((x0, P['MOTOR_Y'], Z_RIM + P['MOTOR_AXIS_ABOVE_RIM']), P['MOTOR_D'], x1 - x0, (1, 0, 0))
     s = P['SHAFT']; S['centre_shaft'] = box(s[0], s[1], s[2], s[3], Z_FLOOR + 3, Z_RIM + s[4])
     s = P['SERVO']; S['steering_servo'] = box(s[0], s[1], s[2], s[3], Z_FLOOR + 3, Z_RIM + s[4])
     s = P['LINKAGE']; S['steering_linkage'] = box(s[0], s[1], s[2], s[3], Z_FLOOR, Z_RIM + s[4])

@@ -293,8 +293,9 @@ def cable_defs():
     lid_eth = (kit.LIDAR_PLUG_END_X, 10.0, P['PLINTH_T'] + 9.0)  # ends of kit's lidar_connectors (M12)
     lid_pwr = (kit.LIDAR_PLUG_END_X, -10.0, P['PLINTH_T'] + 9.0)
     _, lid_boot = rj45_plug_down(*LID_JACK)
-    motor_axis = (P['MOTOR_X'], kit.Z_RIM + P['MOTOR_AXIS_ABOVE_RIM'])
-    y_bell = P['MOTOR_Y'][0] - 4.0                               # just outboard of the motor's end bell
+    motor_axis = (P['MOTOR_Y'], kit.Z_RIM + P['MOTOR_AXIS_ABOVE_RIM'])   # y, z: the motor lies along the car
+    x_tab = P['MOTOR_X'][1] - 11.0                               # its solder tabs, near the sensor end (toward the nose)
+    r_lead = P['MOTOR_D'] / 2 + 4.0                              # phase leads run back over the can to the deck opening
     L_e, W_e, H_e = P['ESC_CASE']; ecx, ecy = P['ESC_C']
     e_rear, e_front = ecx - L_e / 2, ecx + L_e / 2
     ez = kit.CRADLE_T + 8.0
@@ -415,21 +416,23 @@ def cable_defs():
              [(cols[1][0] - 1.0, cols[1][1] + 4.0, 10.0)],
              [(cols[2][0] - 1.0, cols[2][1] + 4.0, 15.0)]]
     for i, k in enumerate('ABC'):
-        ang = math.radians(90 + 120 * i)
-        end = (motor_axis[0] + 9.0 * math.cos(ang), y_bell, motor_axis[1] + 9.0 * math.sin(ang))
+        ang = math.radians(106 - 22 * i)                         # side by side over the top of the can, A outboard
+        side = (motor_axis[0] + r_lead * math.cos(ang), motor_axis[1] + r_lead * math.sin(ang))
+        end = (x_tab, side[0] + 1.0, side[1] - 0.5)
         ys = ecy - 10.0 + 10.0 * i
         cx_, cy_ = cols[i]
         D[f'motor_{k}'] = dict(d=4.2, spec=f'FSESC 12 AWG phase {k} lead, 4 mm bullet at the motor',
                                ends=(f'FSESC phase {k} (motor end)', f'motor phase {k}'),
                                pts=[(e_rear - 1.0, ys, ez), (e_rear - 3.0, ys - 2.0, ez - 4.0 + 5.0 * i)] + above[i] +
-                                   [(cx_, cy_, 1.0), (cx_, cy_, -8.0), (cx_ - 1.5, cy_ - 10.0, -20.0 - 3.0 * i),
-                                    (end[0] + 2.0, y_bell - 3.0, end[2] + 3.0), end])
+                                   [(cx_, cy_, 1.0), (cx_, cy_, -8.0), (cx_ + 2.0, cy_ + 4.0, -16.5 - 5.6 * (2 - i)), (cx_ + 9.0, (cy_ + side[0]) / 2, -22.0 - 5.6 * (2 - i)),
+                                    (P['MOTOR_X'][0] + 16.0, side[0], side[1]), (x_tab - 10.0, side[0], side[1]), end])
     hx_, hy_ = po[1] - 2.1, po[2] + 3.0
     D['hall'] = dict(d=3.2, spec="motor's own 6-pin sensor lead into the FSESC's hall port",
                      ends=('FSESC hall port (motor end)', 'motor sensor port'),
                      pts=[(e_rear - 1.0, ecy + 17.0, ez - 3.0), (e_rear - 3.0, ecy + 16.0, ez + 12.0), (hx_, hy_ + 6.0, 21.0),
-                          (hx_, hy_, 9.0), (hx_, hy_, 1.0), (hx_, hy_, -8.0), (hx_ - 1.3, hy_ - 8.0, -14.0), (-118.0, -84.0, -16.0),
-                          (-124.0, y_bell + 2.0, motor_axis[1] + 17.0)])
+                          (hx_, hy_, 9.0), (hx_, hy_, 1.0), (hx_, hy_, -8.0), (hx_ + 4.0, hy_ + 5.0, -20.0), (-86.0, motor_axis[0] - 16.5, motor_axis[1] + 14.5),
+                          (-60.0, motor_axis[0] - 16.0, motor_axis[1] + 13.0), (P['MOTOR_X'][1] + 5.0, motor_axis[0] - 11.0, motor_axis[1] - 4.0),
+                          (P['MOTOR_X'][1] + 3.0, motor_axis[0] - 3.0, motor_axis[1] - 11.0)])
     # ---- ESC battery leads: out of the ESC's front end (exits ESTIMATE) and onto the ESC+ / ESC- pads just inside the
     # board's rear edge, soldered from above
     for k, ys, dzl in (('plus', ecy + 4.0, 0.0), ('minus', ecy + 12.0, 3.0)):

@@ -105,6 +105,19 @@ def materials():
     M['noctua_beige'] = principled('noctua_beige', (0.64, 0.52, 0.38), rough=0.5)
     M['noctua_brown'] = principled('noctua_brown', (0.26, 0.13, 0.08), rough=0.45)
     M['cell_wrap'] = principled('cell_wrap', (0.05, 0.15, 0.35), rough=0.3, coat=0.6)
+    # car 1 v2 (share/slash4x4.py, share/car1v2_scene.py)
+    M['tub_grey'] = principled('tub_grey', (0.115, 0.118, 0.125), rough=0.55, spec=0.4, bump=0.12, bump_scale=700.0)
+    M['motor_black'] = principled('motor_black', (0.012, 0.012, 0.013), metallic=0.35, rough=0.30, spec=0.5)
+    M['motor_bare'] = principled('motor_bare', (0.78, 0.78, 0.79), metallic=1.0, rough=0.24)
+    M['spring_white'] = principled('spring_white', (0.80, 0.80, 0.78), rough=0.35)
+    M['blue_anodized'] = principled('blue_anodized', (0.01, 0.03, 0.55), metallic=0.9, rough=0.3)
+    M['sick_grey'] = principled('sick_grey', (0.60, 0.61, 0.60), rough=0.5, spec=0.4)
+    M['sick_panel'] = principled('sick_panel', (0.66, 0.69, 0.71), rough=0.35)
+    M['gloss_black'] = principled('gloss_black', (0.010, 0.009, 0.012), rough=0.22, spec=0.5)
+    M['hood_black'] = principled('hood_black', (0.008, 0.005, 0.010), rough=0.20, spec=0.45)
+    M['cap_black'] = principled('cap_black', (0.030, 0.030, 0.032), rough=0.40)
+    M['camera_black'] = principled('camera_black', (0.016, 0.016, 0.017), metallic=0.3, rough=0.36)
+    M['lens_glass'] = principled('lens_glass', (0.015, 0.012, 0.03), rough=0.03, spec=0.9, coat=1.0)
     M['pla_grey'] = principled('pla_grey', (0.35, 0.36, 0.38), rough=0.55, bump=0.2, bump_scale=900.0)
     return M
 
@@ -172,6 +185,8 @@ def build(M):
         ob.data.materials.clear()
         ob.data.materials.append(M[o['material']])
         smooth(ob, 28.0 if o['material'] in ('petg_cf', 'plastic_black', 'alu', 'pla_grey') else 40.0)
+        if 'at' in o:                                       # one mesh placed several times (the tyres)
+            ob.location = tuple(v * MM for v in o['at'])
         add_to_group(o['group'], ob)
     for c in MAN['cables']:
         cu = bpy.data.curves.new(c['name'], 'CURVE')
